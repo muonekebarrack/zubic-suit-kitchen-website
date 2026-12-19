@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zubic Suit Kitchen</title>
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f4ef;color:#1c1917;padding-bottom:86px}
+header{position:sticky;top:0;z-index:20;background:#14532d;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+header b{font-size:18px;flex:1}header button{background:#f59e0b;border:0;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
+.hero{position:relative}.hero img{width:100%;height:230px;object-fit:cover;display:block}
+.hero div{position:absolute;inset:auto 0 0 0;padding:34px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.hero h1{margin:0;font-size:30px}.hero p{margin:4px 0 0}
+main{max-width:980px;margin:auto;padding:14px}
+.cats{display:flex;gap:8px;overflow:auto;padding:4px 0 10px}.cats button{border:1px solid #d6d3d1;background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.cats button.on{background:#14532d;color:#fff;border-color:#14532d}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.09)}
+.card img{width:100%;height:128px;object-fit:cover;display:block}.card .in{padding:10px}
+.card h3{margin:0 0 4px;font-size:15px;min-height:36px}.price{color:#b45309;font-weight:800}
+select,input,textarea{width:100%;padding:11px;border:1px solid #d6d3d1;border-radius:10px;font:inherit;margin:6px 0;background:#fff}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px}.qty button{width:36px;height:36px;border-radius:50%;border:0;background:#14532d;color:#fff;font-size:20px;cursor:pointer}
+.qty button.minus{background:#e7e5e4;color:#1c1917}.qty b{min-width:20px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #e7e5e4;display:flex;gap:8px;padding:10px}
+.bar button{flex:1;padding:13px;border:0;border-radius:12px;background:#f1f5f9;font-weight:700;cursor:pointer}
+.bar button.main{background:#14532d;color:#fff}
+.sheet{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:14px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:#14532d;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
+.btn.gold{background:#f59e0b;color:#1c1917}.btn.grey{background:#e7e5e4;color:#1c1917}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f5f5f4}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:11px;border-radius:10px;border:1px solid #d6d3d1;background:#fff;font-weight:700;cursor:pointer}
+.seg button.on{background:#14532d;color:#fff}
+.stamp{display:inline-block;border:3px solid #15803d;color:#15803d;border-radius:10px;padding:6px 12px;font-weight:900;transform:rotate(-3deg);text-transform:uppercase}
+.muted{color:#78716c}.err{color:#b91c1c;font-weight:600}.ok{color:#15803d;font-weight:700}
+h2{margin:6px 0 12px}.hidden{display:none!important}
+.order{border:1px solid #e7e5e4;border-radius:14px;padding:14px;margin-bottom:12px}
+.badge{background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+</style></head><body>
+<header><b>Zubic Suit Kitchen</b><button onclick="show('install')">Install</button><button onclick="openStaff()">Staff Login</button></header>
+
+<section id="view-menu">
+ <div class="hero"><img src="/assets/building.webp" alt="Zubic Suit Kitchen building">
+  <div><h1>Zubic Suit Kitchen</h1><p>Fresh soup, rice, breakfast, meat and drinks. Order and pay by transfer.</p></div></div>
+ <main><div class="cats" id="cats"></div><div class="grid" id="grid"></div>
+ <p class="muted">Phone: 09124139804 &nbsp;·&nbsp; Delivery: 09013909479</p></main>
+</section>
+
+<section id="view-checkout" class="hidden"><main><div class="sheet">
+ <h2>Checkout</h2><div id="cartLines"></div><div id="cartTotals"></div>
+ <label>Your name (optional)<input id="fName" autocomplete="name"></label>
+ <label>Phone number<input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000"></label>
+ <div class="seg" id="typeSeg">
+  <button data-t="room">Room</button><button data-t="table">Table</button><button data-t="delivery">Delivery</button></div>
+ <label id="placeLabel">Room number<input id="fPlace"></label>
+ <p class="err" id="coErr"></p>
+ <button class="btn" onclick="submitOrder()">Submit order</button>
+ <button class="btn grey" onclick="show('menu')">Back to menu</button>
+</div></main></section>
+
+<section id="view-pay" class="hidden"><main><div class="sheet" id="payBox"></div></main></section>
+
+<section id="view-my" class="hidden"><main><div class="sheet">
+ <h2>My Order</h2><p class="muted">Put only the phone number you ordered with.</p>
+ <input id="myPhone" inputmode="tel" placeholder="Phone number you ordered with">
+ <button class="btn" onclick="loadMy()">See my order</button><p class="err" id="myErr"></p>
+ <div id="myList" style="margin-top:14px"></div>
+</div></main></section>
+
+<section id="view-install" class="hidden"><main><div class="sheet">
+ <h2>Install on your phone</h2>
+ <p><b>Chrome (Android):</b> tap the three dots at the top right, tap <b>Install and create shortcut</b>, then tap <b>Install / Add</b>. The Zubic Suit Kitchen icon will show on your home screen.</p>
+ <p><b>iPhone Safari:</b> tap Share, then <b>Add to Home Screen</b>, then Add.</p>
+ <button class="btn" onclick="show('menu')">Back to menu</button>
+</div></main></section>
+
+<section id="view-staff" class="hidden"><main>
+ <div class="sheet" id="staffLogin">
+  <h2>Login needed</h2><p class="muted">Staff only. Enter the staff code to open the kitchen side.</p>
+  <input id="staffCode" type="password" inputmode="numeric" placeholder="Staff code" autocomplete="off">
+  <button class="btn gold" onclick="staffLogin()">Enter staff side</button><p class="err" id="staffErr"></p>
+ </div>
+ <div class="sheet hidden" id="staffBox">
+  <h2>Kitchen orders</h2><button class="btn grey" onclick="loadStaff()">Refresh orders</button>
+  <div id="staffList" style="margin-top:14px"></div>
+  <button class="btn grey" onclick="staffLogout()">Log out</button>
+ </div>
+</main></section>
+
+<nav class="bar">
+ <button onclick="show('menu')">Menu</button>
+ <button onclick="show('my')">My Order</button>
+ <button class="main" id="cartBtn" onclick="openCheckout()">Cart · ₦0</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id), fmt=n=>'₦'+n.toLocaleString('en-NG');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let MENU=[],FEE=1500,cart={},cat='All',type='room',currentOrder=null,staffToken=sessionStorage.getItem('staffToken')||'';
+const STATUS={awaiting_payment:'Waiting for payment',payment_to_check:'Payment to check',payment_confirmed:'Payment confirmed',cooking:'Cooking',delivered:'Delivered'};
+function show(v){for(const s of['menu','checkout','pay','my','install','staff'])$('view-'+s).classList.toggle('hidden',s!==v);window.scrollTo(0,0);}
+async function api(path,opts={}){const r=await fetch(path,{headers:{'Content-Type':'application/json',...(opts.headers||{})},...opts});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Something went wrong.');return d;}
+async function init(){const d=await api('/api/menu');MENU=d.menu;FEE=d.deliveryFee;
+ const cats=['All',...new Set(MENU.map(m=>m.cat))];
+ $('cats').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';initCats();render()">${c}</button>`).join('');
+ render();}
+function initCats(){[...$('cats').children].forEach(b=>b.classList.toggle('on',b.textContent===cat));}
+function key(id,choice){return id+'|'+(choice||'');}
+function qtyOf(id,choice){return cart[key(id,choice)]?.qty||0;}
+function render(){const keep={};MENU.forEach(m=>{const el=document.getElementById('ch-'+m.id);if(el)keep[m.id]=el.value;});
+ $('grid').innerHTML=MENU.filter(m=>cat==='All'||m.cat===cat).map(m=>{
+ const choice=m.choices[0]||'';
+ return `<div class="card"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy"><div class="in">
+ <h3>${esc(m.name)}</h3><div class="price">${fmt(m.price)}</div>
+ ${m.choices.length?`<select id="ch-${m.id}" onchange="render()">${m.choices.map(c=>`<option ${keep[m.id]===c?'selected':''}>${c}</option>`).join('')}</select>`:''}
+ <div class="qty"><button class="minus" aria-label="Remove one" onclick="change('${m.id}',-1)">−</button>
+ <b>${qtyOf(m.id,keep[m.id]||choice)}</b>
+ <button aria-label="Add one" onclick="change('${m.id}',1)">+</button></div></div></div>`;}).join('');
+ updateBar();}
+function change(id,d,forced){const m=MENU.find(x=>x.id===id);const choice=forced!==undefined?forced:(document.getElementById('ch-'+id)?.value||m.choices[0]||'');
+ const k=key(id,choice);cart[k]=cart[k]||{id,choice,qty:0};cart[k].qty=Math.max(0,Math.min(99,cart[k].qty+d));
+ if(!cart[k].qty)delete cart[k];render();}
+function totals(){let sub=0,n=0;for(const c of Object.values(cart)){sub+=MENU.find(m=>m.id===c.id).price*c.qty;n+=c.qty;}
+ const fee=type==='delivery'?FEE:0;return{sub,fee,total:sub+fee,n};}
+function updateBar(){const t=totals();$('cartBtn').textContent=`Cart (${t.n}) · ${fmt(t.total)}`;}
+function openCheckout(){if(!Object.keys(cart).length){alert('Add food first with the + button.');return;}
+ $('cartLines').innerHTML=Object.values(cart).map(c=>{const m=MENU.find(x=>x.id===c.id);
+  return `<div class="row"><span>${c.qty} × ${esc(m.name)}${c.choice?' ('+esc(c.choice)+')':''}</span>
+  <span><button onclick="change('${c.id}',-1,'${esc(c.choice)}');openCheckout()">−</button> <button onclick="change('${c.id}',1,'${esc(c.choice)}');openCheckout()">+</button> ${fmt(m.price*c.qty)}</span></div>`;}).join('');
+ const t=totals();
+ $('cartTotals').innerHTML=`<div class="row"><span>Food total</span><b>${fmt(t.sub)}</b></div>
+ <div class="row"><span>Delivery fee</span><b>${t.fee?fmt(t.fee):'Free (room/table)'}</b></div>
+ <div class="row"><span>Total to pay</span><b>${fmt(t.total)}</b></div>`;
+ show('checkout');}
+document.querySelectorAll('#typeSeg button').forEach(b=>b.onclick=()=>{
+ type=b.dataset.t;document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.toggle('on',x===b));
+ $('placeLabel').firstChild.textContent=type==='delivery'?'Delivery address':type==='room'?'Room number':'Table number';
+ $('fPlace').placeholder=type==='delivery'?'Street, area, landmark':'';openCheckout();});
+document.querySelector('#typeSeg button').classList.add('on');
+async function submitOrder(){$('coErr').textContent='';
+ try{const d=await api('/api/orders',{method:'POST',body:JSON.stringify({
+   name:$('fName').value,phone:$('fPhone').value,type,place:$('fPlace').value,
+   items:Object.values(cart)})});
+  currentOrder=d.order;localStorage.setItem('myPhone',d.order.phone);cart={};render();renderPay();show('pay');
+ }catch(e){$('coErr').textContent=e.message;}}
+function orderHtml(o,receipt){
+ const lines=o.items.map(i=>`<div class="row"><span>${i.qty} × ${esc(i.name)}${i.choice?' ('+esc(i.choice)+')':''}</span><b>${fmt(i.price*i.qty)}</b></div>`).join('');
+ return `${lines}<div class="row"><span>Delivery fee</span><b>${o.deliveryFee?fmt(o.deliveryFee):'Free'}</b></div>
+ <div class="row"><span>Total</span><b>${fmt(o.total)}</b></div>
+ <p>${o.type==='delivery'?'Delivery to':o.type==='room'?'Room':'Table'}: <b>${esc(o.place)}</b><br>Phone: <b>${esc(o.phone)}</b></p>
+ <p>Status: <span class="badge">${STATUS[o.status]||o.status}</span></p>
+ ${['payment_confirmed','cooking','delivered'].includes(o.status)?`<p><span class="stamp">Payment confirmed</span></p>
+ <p class="ok">Your food will reach you in about ${o.etaMinutes} minutes.</p>`:''}`;}
+function renderPay(){const o=currentOrder;
+ $('payBox').innerHTML=`<h2>Pay by transfer</h2>${orderHtml(o)}
+ ${o.status==='awaiting_payment'?`<div class="sheet" style="background:#f0fdf4">
+  <p>Transfer <b>${fmt(o.total)}</b> to:</p>
+  <p><b>Muoneke Ngozika Blessing</b><br>First Bank<br><b style="font-size:22px">3112935981</b></p>
+  <button class="btn grey" onclick="navigator.clipboard&&navigator.clipboard.writeText('3112935981');this.textContent='Account number copied'">Copy account number</button>
+  <p class="muted">Use your phone number ${esc(o.phone)} as the transfer description.</p></div>
+  <button class="btn gold" onclick="iHavePaid()">I have paid</button>`
+ :o.status==='payment_to_check'?`<p class="ok">Thank you. The kitchen is checking your payment. Open My Order with your phone number to see your receipt.</p>
+  <button class="btn" onclick="show('my');loadMy()">See my order</button>`
+ :`<button class="btn" onclick="show('my');loadMy()">See my order</button>`}`;}
+async function iHavePaid(){try{const d=await api(`/api/orders/${currentOrder.id}/paid`,
+ {method:'POST',body:JSON.stringify({phone:currentOrder.phone})});currentOrder=d.order;renderPay();}
+ catch(e){alert(e.message);}}
+async function loadMy(){const phone=$('myPhone').value||localStorage.getItem('myPhone')||'';
+ $('myPhone').value=phone;$('myErr').textContent='';
+ try{const d=await api('/api/my-orders?phone='+encodeURIComponent(phone));
+  localStorage.setItem('myPhone',phone);
+  $('myList').innerHTML=d.orders.length?d.orders.map(o=>`<div class="order">${orderHtml(o,true)}
+   ${o.status==='awaiting_payment'?`<button class="btn gold" onclick="currentOrder=${JSON.stringify(o).replace(/"/g,'&quot;')};renderPay();show('pay')">Pay now</button>`:''}
+   </div>`).join(''):'<p class="muted">No order found for that phone number yet.</p>';
+ }catch(e){$('myErr').textContent=e.message;}}
+function openStaff(){show('staff');
+ $('staffLogin').classList.toggle('hidden',!!staffToken);
+ $('staffBox').classList.toggle('hidden',!staffToken);
+ if(staffToken)loadStaff();}
+async function staffLogin(){$('staffErr').textContent='';
+ try{const d=await api('/api/staff/login',{method:'POST',body:JSON.stringify({code:$('staffCode').value})});
+  staffToken=d.token;sessionStorage.setItem('staffToken',staffToken);$('staffCode').value='';openStaff();
+ }catch(e){$('staffErr').textContent=e.message;}}
+function staffLogout(){staffToken='';sessionStorage.removeItem('staffToken');openStaff();}
+async function loadStaff(){try{const d=await api('/api/staff/orders',{headers:{Authorization:'Bearer '+staffToken}});
+ $('staffList').innerHTML=d.orders.length?d.orders.map(o=>`<div class="order">
+  <p><span class="badge">${STATUS[o.status]||o.status}</span> <span class="muted">${new Date(o.createdAt).toLocaleString()}</span></p>
+  ${o.name?`<p>Name: <b>${esc(o.name)}</b></p>`:''}${orderHtml(o)}
+  ${o.status==='payment_to_check'?`<p class="muted">Check the bank alert for ${fmt(o.total)} from ${esc(o.phone)}, then confirm.</p>
+   <label>Food will reach customer in
+   <select id="min-${o.id}">${d.minutes.map(m=>`<option value="${m}">${m} minutes</option>`).join('')}</select></label>
+   <button class="btn" onclick="staffConfirm('${o.id}')">Confirm payment</button>`:''}
+  ${o.status==='payment_confirmed'?`<button class="btn gold" onclick="staffStatus('${o.id}','cooking')">Start cooking</button>`:''}
+  ${o.status==='cooking'?`<button class="btn" onclick="staffStatus('${o.id}','delivered')">Mark delivered</button>`:''}
+  </div>`).join(''):'<p class="muted">No orders yet.</p>';
+ }catch(e){if(/Login/.test(e.message))staffLogout();else alert(e.message);}}
+async function staffConfirm(id){await api(`/api/staff/orders/${id}/confirm`,{method:'POST',
+ headers:{Authorization:'Bearer '+staffToken},body:JSON.stringify({minutes:+$('min-'+id).value})});loadStaff();}
+async function staffStatus(id,status){await api(`/api/staff/orders/${id}/status`,{method:'POST',
+ headers:{Authorization:'Bearer '+staffToken},body:JSON.stringify({status})});loadStaff();}
+init().catch(e=>alert(e.message));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script></body></html>
