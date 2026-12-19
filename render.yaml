@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: zubic-suit-kitchen
+    runtime: node
+    plan: free
+    buildCommand: echo "No build needed"
+    startCommand: node server.js
+    envVars:
+      - key: STAFF_CODE
+        sync: false
+      # For a paid instance with a persistent disk, uncomment disk + DATA_DIR:
+      # - key: DATA_DIR
+      #   value: /var/data
+    # disk:
+    #   name: zubic-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
