@@ -1,52 +1,226 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Zubic Suit Kitchen</title>
-<meta name="theme-color" content="#14532d">
+<title>Zubic Suite Delivery — Zubic Suit Kitchen</title>
+<meta name="description" content="Order soup, rice, breakfast, meat and drinks from Zubic Suit Kitchen with Zubic Suite Delivery. Order in the app and pay by transfer.">
+<meta name="theme-color" content="#f45a28">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/assets/icon-192.png">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f4ef;color:#1c1917;padding-bottom:86px}
-header{position:sticky;top:0;z-index:20;background:#14532d;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
-header b{font-size:18px;flex:1}header button{background:#f59e0b;border:0;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
-.hero{position:relative}.hero img{width:100%;height:230px;object-fit:cover;display:block}
-.hero div{position:absolute;inset:auto 0 0 0;padding:34px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}
-.hero h1{margin:0;font-size:30px}.hero p{margin:4px 0 0}
-main{max-width:980px;margin:auto;padding:14px}
-.cats{display:flex;gap:8px;overflow:auto;padding:4px 0 10px}.cats button{border:1px solid #d6d3d1;background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;white-space:nowrap;cursor:pointer}
-.cats button.on{background:#14532d;color:#fff;border-color:#14532d}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.09)}
-.card img{width:100%;height:128px;object-fit:cover;display:block}.card .in{padding:10px}
-.card h3{margin:0 0 4px;font-size:15px;min-height:36px}.price{color:#b45309;font-weight:800}
-select,input,textarea{width:100%;padding:11px;border:1px solid #d6d3d1;border-radius:10px;font:inherit;margin:6px 0;background:#fff}
-.qty{display:flex;align-items:center;gap:10px;margin-top:8px}.qty button{width:36px;height:36px;border-radius:50%;border:0;background:#14532d;color:#fff;font-size:20px;cursor:pointer}
-.qty button.minus{background:#e7e5e4;color:#1c1917}.qty b{min-width:20px;text-align:center}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #e7e5e4;display:flex;gap:8px;padding:10px}
-.bar button{flex:1;padding:13px;border:0;border-radius:12px;background:#f1f5f9;font-weight:700;cursor:pointer}
-.bar button.main{background:#14532d;color:#fff}
-.sheet{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:14px}
-.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:#14532d;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px}
-.btn.gold{background:#f59e0b;color:#1c1917}.btn.grey{background:#e7e5e4;color:#1c1917}
-.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f5f5f4}
-.seg{display:flex;gap:8px}.seg button{flex:1;padding:11px;border-radius:10px;border:1px solid #d6d3d1;background:#fff;font-weight:700;cursor:pointer}
-.seg button.on{background:#14532d;color:#fff}
-.stamp{display:inline-block;border:3px solid #15803d;color:#15803d;border-radius:10px;padding:6px 12px;font-weight:900;transform:rotate(-3deg);text-transform:uppercase}
-.muted{color:#78716c}.err{color:#b91c1c;font-weight:600}.ok{color:#15803d;font-weight:700}
-h2{margin:6px 0 12px}.hidden{display:none!important}
-.order{border:1px solid #e7e5e4;border-radius:14px;padding:14px;margin-bottom:12px}
-.badge{background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
-</style></head><body>
-<header><b>Zubic Suit Kitchen</b><button onclick="show('install')">Install</button><button onclick="openStaff()">Staff Login</button></header>
+:root{--orange:#f45a28;--orange-d:#d94a1e;--green:#0a5c44;--green-d:#07402f;--cream:#fff8ee;--ink:#221a14;--muted:#8a7a6d;--line:#f0e2d2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);padding-bottom:92px}
+button{font:inherit;cursor:pointer}img{display:block}
+.wrap{max-width:560px;margin:auto;padding:0 16px}
+@media(min-width:900px){.wrap{max-width:980px}}
+.hidden{display:none!important}.muted{color:var(--muted)}.err{color:#b91c1c;font-weight:600}.ok{color:var(--green);font-weight:700}
+h2{margin:6px 0 12px}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:40;background:var(--cream);display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.topbar img{width:42px;height:42px;object-fit:contain}
+.topbar .brand{flex:1;line-height:1.1}.topbar .brand b{color:var(--green);font-size:17px;letter-spacing:.2px}
+.topbar .brand span{display:block;color:var(--orange);font-weight:800;font-size:12px;letter-spacing:2.5px}
+.pill{border:0;border-radius:999px;padding:9px 14px;font-weight:800;background:#ffe9dc;color:var(--orange-d)}
+.pill.green{background:var(--green);color:#fff}
+/* welcome */
+.welcome{max-width:560px;margin:auto;padding:26px 22px 10px;text-align:center}
+.welcome .logo{width:min(300px,78vw);margin:0 auto}
+.welcome .herofood{width:100%;height:240px;object-fit:cover;border-radius:26px;margin:14px 0 18px;box-shadow:0 10px 28px rgba(217,74,30,.22)}
+.welcome h1{font-size:27px;line-height:1.25;margin:0 0 18px}
+.welcome label{display:block;text-align:left;font-weight:700;font-size:14px;margin-bottom:6px}
+.locbox{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:4px 14px}
+.locbox span{color:var(--orange);font-size:18px}
+.locbox input{flex:1;border:0;outline:0;padding:12px 0;font:inherit;background:transparent}
+.bigbtn{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:var(--orange);color:#fff;font-weight:800;font-size:17px;margin-top:14px;box-shadow:0 8px 20px rgba(244,90,40,.35)}
+.bigbtn:active{background:var(--orange-d)}
+.wlinks{margin-top:18px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.wlinks button{background:none;border:0;color:var(--green);font-weight:700;padding:6px}
+/* showcase */
+.deliverto{display:flex;align-items:center;gap:8px;padding:14px 0 4px}
+.deliverto .pin{color:var(--orange);font-size:22px}
+.deliverto small{display:block;color:var(--muted)}
+.deliverto b{font-size:16px}
+.iconbtn{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:19px;position:relative}
+.iconbtn .dot{position:absolute;top:-4px;right:-4px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 6px}
+.greet{font-size:21px;font-weight:800;margin:12px 0 12px}
+.searchbox{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:4px 14px}
+.searchbox input{flex:1;border:0;outline:0;padding:12px 0;font:inherit;background:transparent}
+.cats{display:flex;gap:14px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.catbtn{background:none;border:0;text-align:center;font-weight:700;font-size:13px;color:var(--ink);flex:0 0 auto}
+.catbtn img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 6px;border:3px solid #ffe3d3}
+.catbtn.on img{border-color:var(--orange)}
+.banner{margin-top:14px;background:linear-gradient(120deg,var(--orange),#ff7a3c);border-radius:20px;color:#fff;display:flex;overflow:hidden;box-shadow:0 10px 24px rgba(244,90,40,.3)}
+.banner .tx{padding:18px;flex:1}
+.banner .tag{display:inline-block;background:var(--green);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:800;letter-spacing:1px}
+.banner h3{margin:10px 0 6px;font-size:23px;line-height:1.15}
+.banner p{margin:0 0 12px;font-size:14px;opacity:.95}
+.banner button{background:#fff;color:var(--orange-d);border:0;border-radius:10px;padding:10px 16px;font-weight:800}
+.banner img{width:42%;object-fit:cover}
+.sect{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 12px}
+.sect h3{margin:0;font-size:19px}.sect button{background:none;border:0;color:var(--orange-d);font-weight:800}
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 168px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(60,35,10,.08)}
+.pcard img{width:100%;height:104px;object-fit:cover}
+.pcard .in{padding:10px}
+.pcard h4{margin:0 0 4px;font-size:14px;min-height:34px}
+.price{color:var(--green);font-weight:800}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.qcard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(60,35,10,.08)}
+.qcard img{width:100%;height:112px;object-fit:cover}
+.qcard .in{padding:10px}.qcard h4{margin:0 0 4px;font-size:14px;min-height:34px}
+.addrow{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.addbtn{background:var(--green);color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:800}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:19px;font-weight:800}
+.stepper button.minus{background:#f3e7d8;color:var(--ink)}
+.stepper b{min-width:18px;text-align:center}
+/* menu screen */
+.menuhero{position:relative}
+.menuhero img{width:100%;height:230px;object-fit:cover}
+.menuhero .back{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:19px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.menuhead{background:#fff;border-radius:20px 20px 0 0;margin-top:-22px;position:relative;padding:18px 16px 4px;max-width:560px;margin-left:auto;margin-right:auto}
+@media(min-width:900px){.menuhead{max-width:980px}}
+.menuhead h1{margin:0;font-size:24px;color:var(--green)}
+.menuhead p{margin:5px 0;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:18px;overflow-x:auto;padding:12px 2px 0;border-bottom:1.5px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;padding:8px 2px;font-weight:700;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--orange-d);border-color:var(--orange)}
+.mrow{display:flex;gap:12px;background:#fff;border-radius:16px;padding:10px;margin-top:12px;box-shadow:0 2px 10px rgba(60,35,10,.07);align-items:center}
+.mrow img{width:86px;height:86px;border-radius:12px;object-fit:cover;flex:0 0 auto}
+.mrow .mid{flex:1;min-width:0}.mrow h4{margin:0 0 3px;font-size:15px}
+.mrow .sub{color:var(--muted);font-size:13px;margin-bottom:5px}
+.mrow select{width:100%;max-width:190px;padding:8px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;margin-top:6px}
+.basketbar{position:fixed;left:12px;right:12px;bottom:82px;z-index:35;max-width:536px;margin:auto;background:var(--green);color:#fff;border:0;border-radius:14px;padding:15px 18px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;box-shadow:0 10px 24px rgba(7,64,47,.35)}
+@media(min-width:900px){.basketbar{max-width:956px}}
+/* sheets / forms */
+.sheet{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(60,35,10,.08);margin:16px 0}
+.sheet label{display:block;font-weight:600;margin-top:10px}
+.sheet input,.sheet select,.sheet textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:11px;font:inherit;margin-top:6px;background:#fff}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:13px;background:var(--green);color:#fff;font-weight:800;font-size:16px;margin-top:12px}
+.btn.orange{background:var(--orange)}.btn.grey{background:#f3e7d8;color:var(--ink)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #faf0e2}
+.row button{width:30px;height:30px;border-radius:50%;border:0;background:#f3e7d8;font-weight:800}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;padding:12px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-weight:800}
+.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.stamp{display:inline-block;border:3px solid var(--green);color:var(--green);border-radius:10px;padding:6px 12px;font-weight:900;transform:rotate(-3deg);text-transform:uppercase}
+.order{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.badge{background:#ffe9dc;color:var(--orange-d);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
 
-<section id="view-menu">
- <div class="hero"><img src="/assets/building.webp" alt="Zubic Suit Kitchen building">
-  <div><h1>Zubic Suit Kitchen</h1><p>Fresh soup, rice, breakfast, meat and drinks. Order and pay by transfer.</p></div></div>
- <main><div class="cats" id="cats"></div><div class="grid" id="grid"></div>
- <p class="muted">Phone: 09124139804 &nbsp;·&nbsp; Delivery: 09013909479</p></main>
+/* AI assistant */
+.assistcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;margin:12px 0;box-shadow:0 2px 10px rgba(60,35,10,.07)}
+.assistcard img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.assistcard .tx{flex:1}.assistcard .tx b{display:block;font-size:17px}
+.assistcard .tx span{color:var(--muted);font-size:13.5px}
+.assistcard .chev{color:var(--orange);font-size:22px;font-weight:900}
+.chathead{display:flex;align-items:center;gap:12px;padding:14px 0 4px}
+.chathead img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.chathead b{font-size:18px;color:var(--green)}.chathead small{display:block;color:var(--muted)}
+#chatLog{display:flex;flex-direction:column;gap:10px;padding:14px 0}
+.msg{max-width:86%;padding:11px 14px;border-radius:16px;line-height:1.45;white-space:pre-line}
+.msg.bot{background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--green);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 10px}
+.chips button{background:#ffe9dc;color:var(--orange-d);border:0;border-radius:999px;padding:9px 13px;font-weight:700;font-size:13.5px}
+.chatbar{display:flex;gap:8px;padding-bottom:8px}
+.chatbar input{flex:1;padding:13px;border:1.5px solid var(--line);border-radius:13px;font:inherit;background:#fff}
+.chatbar button{background:var(--orange);color:#fff;border:0;border-radius:13px;padding:0 20px;font-weight:800}
+/* bottom nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bottomnav button{flex:1;background:none;border:0;color:var(--muted);font-size:12px;font-weight:700;padding:4px 0;position:relative}
+.bottomnav button .ic{display:block;font-size:21px;line-height:1.15}
+.bottomnav button.on{color:var(--orange-d)}
+.bottomnav .cdot{position:absolute;top:0;right:calc(50% - 22px);background:var(--green);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 6px}
+</style></head><body>
+
+<header class="topbar hidden" id="topbar">
+ <img src="/assets/logo-bike.png" alt="Zubic Suite Delivery logo">
+ <div class="brand"><b>ZUBIC SUITE</b><span>DELIVERY</span></div>
+ <button class="pill" onclick="show('install')">Install</button>
+ <button class="pill green" onclick="openStaff()">Staff Login</button>
+</header>
+
+<!-- 1. Welcome / onboarding -->
+<section id="view-welcome">
+ <div class="welcome">
+  <img class="logo" src="/assets/logo.png" alt="Zubic Suite Delivery">
+  <img class="herofood" src="/assets/food/jollof.jpg" alt="Jollof Rice and Chicken from Zubic Suit Kitchen">
+  <h1>Delicious food from Zubic Suit Kitchen, delivered fast to you.</h1>
+  <label for="locInput">Enter Delivery Location</label>
+  <div class="locbox"><span>📍</span><input id="locInput" placeholder="Room, table or delivery area" autocomplete="street-address"></div>
+  <button class="bigbtn" onclick="explore()">Explore Food Nearby</button>
+  <div class="wlinks">
+   <button onclick="show('my')">My Order</button>
+   <button onclick="show('install')">Install App</button>
+   <button onclick="openStaff()">Staff Login</button>
+  </div>
+ </div>
 </section>
 
-<section id="view-checkout" class="hidden"><main><div class="sheet">
+<!-- 2. Food showcase / discovery -->
+<section id="view-home" class="hidden"><div class="wrap">
+ <div class="deliverto"><span class="pin">📍</span>
+  <div><small>Delivering to:</small><b id="deliverTo">Your room, table or address</b></div>
+  <button class="iconbtn" aria-label="Cart" onclick="openCheckout()">🛒<span class="dot hidden" id="cartDot">0</span></button>
+ </div>
+ <!-- AI assistant entry. Avatar picture: replace public/assets/assistant-avatar.png with Muoneke's AI picture later. -->
+ <button class="assistcard" onclick="openChat()" aria-label="Chat with Zubic Assistant">
+  <img src="/assets/assistant-avatar.png" alt="Zubic Assistant">
+  <span class="tx"><b>Hello, what are you craving today?</b>
+  <span>Tap to chat with Zubic Assistant — menu, prices &amp; delivery help</span></span>
+  <span class="chev">›</span>
+ </button>
+ <div class="searchbox"><span>🔍</span><input id="searchInput" placeholder="Search for egusi, jollof rice, soups…" oninput="onSearch()"></div>
+ <div class="cats" id="homeCats"></div>
+ <div class="banner">
+  <div class="tx"><span class="tag">ZUBIC SUITE DELIVERY SPECIAL</span>
+   <h3>Fresh from Zubic Suit Kitchen</h3>
+   <p>Soup, rice, breakfast, meat and drinks. Order in the app, pay by transfer.</p>
+   <button onclick="goMenu('All')">Order Now →</button></div>
+  <img src="/assets/food/fried-rice.jpg" alt="Fried Rice and Chicken">
+ </div>
+ <div class="sect"><h3>Popular at Zubic</h3><button onclick="goMenu('All')">See all</button></div>
+ <div class="hscroll" id="popular"></div>
+ <div class="sect"><h3 id="quickTitle">Quick Order</h3><button onclick="goMenu('All')">Full menu</button></div>
+ <div class="qgrid" id="quick"></div>
+ <p class="muted" style="margin:20px 0">Phone: 09124139804 &nbsp;·&nbsp; Delivery: 09013909479<br>Outside delivery fee: ₦1,500. Room and table orders have no delivery fee.</p>
+</div></section>
+
+<!-- 3. Menu -->
+<section id="view-menu" class="hidden">
+ <div class="menuhero"><img src="/assets/building.webp" alt="Zubic Suit Kitchen building">
+  <button class="back" aria-label="Back" onclick="show('home')">←</button></div>
+ <div class="menuhead">
+  <h1>Zubic Suite Delivery</h1>
+  <p>Zubic Suit Kitchen · Soup, Rice, Breakfast, Meat &amp; Drinks</p>
+  <p>Order in the app · Pay by transfer · Phone: 09124139804</p>
+  <div class="tabs" id="menuTabs"></div>
+ </div>
+ <div class="wrap"><div id="menuList"></div>
+ <p class="muted" style="margin:20px 0">Delivery: 09013909479 &nbsp;·&nbsp; Outside delivery fee: ₦1,500</p></div>
+</section>
+
+<section id="view-chat" class="hidden"><div class="wrap">
+ <div class="chathead"><img src="/assets/assistant-avatar.png" alt="Zubic Assistant">
+  <div><b>Zubic Assistant</b><small>Ask about menu, prices, delivery and your order</small></div></div>
+ <div id="chatLog"></div>
+ <div class="chips">
+  <button onclick="askBot('Show me the menu')">Show me the menu</button>
+  <button onclick="askBot('How much is delivery?')">Delivery fee</button>
+  <button onclick="askBot('How do I order and pay?')">How to order &amp; pay</button>
+  <button onclick="askBot('Where is my order?')">My order</button>
+  <button onclick="askBot('What soup do you have?')">Soups</button>
+ </div>
+ <div class="chatbar"><input id="chatInput" placeholder="Ask about food, prices, delivery…"
+  onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
+ <button class="btn grey" onclick="show('home')">Back to food</button>
+</div></section>
+
+<section id="view-checkout" class="hidden"><div class="wrap"><div class="sheet">
  <h2>Checkout</h2><div id="cartLines"></div><div id="cartTotals"></div>
  <label>Your name (optional)<input id="fName" autocomplete="name"></label>
  <label>Phone number<input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="0803 000 0000"></label>
@@ -54,80 +228,131 @@ h2{margin:6px 0 12px}.hidden{display:none!important}
   <button data-t="room">Room</button><button data-t="table">Table</button><button data-t="delivery">Delivery</button></div>
  <label id="placeLabel">Room number<input id="fPlace"></label>
  <p class="err" id="coErr"></p>
- <button class="btn" onclick="submitOrder()">Submit order</button>
+ <button class="btn orange" onclick="submitOrder()">Submit order</button>
  <button class="btn grey" onclick="show('menu')">Back to menu</button>
-</div></main></section>
+</div></div></section>
 
-<section id="view-pay" class="hidden"><main><div class="sheet" id="payBox"></div></main></section>
+<section id="view-pay" class="hidden"><div class="wrap"><div class="sheet" id="payBox"></div></div></section>
 
-<section id="view-my" class="hidden"><main><div class="sheet">
+<section id="view-my" class="hidden"><div class="wrap"><div class="sheet">
  <h2>My Order</h2><p class="muted">Put only the phone number you ordered with.</p>
  <input id="myPhone" inputmode="tel" placeholder="Phone number you ordered with">
  <button class="btn" onclick="loadMy()">See my order</button><p class="err" id="myErr"></p>
  <div id="myList" style="margin-top:14px"></div>
-</div></main></section>
+</div></div></section>
 
-<section id="view-install" class="hidden"><main><div class="sheet">
+<section id="view-install" class="hidden"><div class="wrap"><div class="sheet">
  <h2>Install on your phone</h2>
- <p><b>Chrome (Android):</b> tap the three dots at the top right, tap <b>Install and create shortcut</b>, then tap <b>Install / Add</b>. The Zubic Suit Kitchen icon will show on your home screen.</p>
+ <p><b>Chrome (Android):</b> tap the three dots at the top right, tap <b>Install and create shortcut</b>, then tap <b>Install / Add</b>. The Zubic Suite Delivery logo will show on your home screen.</p>
  <p><b>iPhone Safari:</b> tap Share, then <b>Add to Home Screen</b>, then Add.</p>
- <button class="btn" onclick="show('menu')">Back to menu</button>
-</div></main></section>
+ <button class="btn" onclick="show('home')">Back to food</button>
+</div></div></section>
 
-<section id="view-staff" class="hidden"><main>
+<section id="view-staff" class="hidden"><div class="wrap">
  <div class="sheet" id="staffLogin">
   <h2>Login needed</h2><p class="muted">Staff only. Enter the staff code to open the kitchen side.</p>
   <input id="staffCode" type="password" inputmode="numeric" placeholder="Staff code" autocomplete="off">
-  <button class="btn gold" onclick="staffLogin()">Enter staff side</button><p class="err" id="staffErr"></p>
+  <button class="btn orange" onclick="staffLogin()">Enter staff side</button><p class="err" id="staffErr"></p>
  </div>
  <div class="sheet hidden" id="staffBox">
   <h2>Kitchen orders</h2><button class="btn grey" onclick="loadStaff()">Refresh orders</button>
   <div id="staffList" style="margin-top:14px"></div>
   <button class="btn grey" onclick="staffLogout()">Log out</button>
  </div>
-</main></section>
+</div></section>
 
-<nav class="bar">
- <button onclick="show('menu')">Menu</button>
- <button onclick="show('my')">My Order</button>
- <button class="main" id="cartBtn" onclick="openCheckout()">Cart · ₦0</button>
+<button class="basketbar hidden" id="basketBar" onclick="openCheckout()"></button>
+
+<nav class="bottomnav hidden" id="bottomnav">
+ <button data-nav="home" onclick="show('home')"><span class="ic">⌂</span>Home</button>
+ <button data-nav="search" onclick="goSearch()"><span class="ic">🔍</span>Search</button>
+ <button data-nav="cart" onclick="openCheckout()"><span class="ic">🛒</span>Cart<span class="cdot hidden" id="navCartDot">0</span></button>
+ <button data-nav="my" onclick="show('my')"><span class="ic">🧾</span>Orders</button>
+ <button data-nav="staff" onclick="openStaff()"><span class="ic">👤</span>Staff</button>
 </nav>
 
 <script>
 const $=id=>document.getElementById(id), fmt=n=>'₦'+n.toLocaleString('en-NG');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let MENU=[],FEE=1500,cart={},cat='All',type='room',currentOrder=null,staffToken=sessionStorage.getItem('staffToken')||'';
+let MENU=[],FEE=1500,cart={},cat='All',type='room',currentOrder=null,myOrders=[],query='';
+let staffToken=sessionStorage.getItem('staffToken')||'';
 const STATUS={awaiting_payment:'Waiting for payment',payment_to_check:'Payment to check',payment_confirmed:'Payment confirmed',cooking:'Cooking',delivered:'Delivered'};
-function show(v){for(const s of['menu','checkout','pay','my','install','staff'])$('view-'+s).classList.toggle('hidden',s!==v);window.scrollTo(0,0);}
+const VIEWS=['welcome','home','menu','chat','checkout','pay','my','install','staff'];
+const CATIMG={Soup:'egusi',Rice:'jollof',Breakfast:'plantain-egg',Meat:'fish-barbecue',Drinks:'soft-drink'};
+const POPULAR=['jollof','egusi','fish-barbecue','nsala','fried-rice','roasted-chicken'];
+function show(v){for(const s of VIEWS)$('view-'+s).classList.toggle('hidden',s!==v);
+ const bare=v==='welcome';
+ $('topbar').classList.toggle('hidden',bare);
+ $('bottomnav').classList.toggle('hidden',bare);
+ document.querySelectorAll('#bottomnav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===v));
+ updateBar();window.scrollTo(0,0);}
+function explore(){const loc=$('locInput').value.trim();
+ if(loc){localStorage.setItem('zubicLocation',loc);$('deliverTo').textContent=loc;}
+ localStorage.setItem('zubicWelcomed','1');show('home');}
+function goMenu(c){cat=c;render();show('menu');}
+function goSearch(){show('home');setTimeout(()=>$('searchInput').focus(),60);}
+function onSearch(){query=$('searchInput').value.trim().toLowerCase();renderQuick();}
 async function api(path,opts={}){const r=await fetch(path,{headers:{'Content-Type':'application/json',...(opts.headers||{})},...opts});
  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Something went wrong.');return d;}
 async function init(){const d=await api('/api/menu');MENU=d.menu;FEE=d.deliveryFee;
- const cats=['All',...new Set(MENU.map(m=>m.cat))];
- $('cats').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';initCats();render()">${c}</button>`).join('');
- render();}
-function initCats(){[...$('cats').children].forEach(b=>b.classList.toggle('on',b.textContent===cat));}
+ const cats=[...new Set(MENU.map(m=>m.cat))];
+ $('homeCats').innerHTML=cats.map(c=>`<button class="catbtn" onclick="goMenu('${c}')">
+  <img src="/assets/food/${CATIMG[c]||'jollof'}.jpg" alt="${c}">${c}</button>`).join('');
+ $('menuTabs').innerHTML=['All',...cats].map(c=>`<button data-tab="${c}" onclick="cat='${c}';render()">${c==='All'?'Popular':c}</button>`).join('');
+ const loc=localStorage.getItem('zubicLocation');if(loc){$('deliverTo').textContent=loc;$('locInput').value=loc;}
+ render();
+ const hash=location.hash.replace('#','');
+ if(VIEWS.includes(hash)&&hash!=='staff')show(hash);
+ else if(localStorage.getItem('zubicWelcomed'))show('home');
+ else show('welcome');}
 function key(id,choice){return id+'|'+(choice||'');}
 function qtyOf(id,choice){return cart[key(id,choice)]?.qty||0;}
+function addControl(m,choice){const q=qtyOf(m.id,choice);
+ if(!q)return `<button class="addbtn" onclick="change('${m.id}',1)">+ Add</button>`;
+ return `<span class="stepper"><button class="minus" aria-label="Remove one" onclick="change('${m.id}',-1)">−</button>
+ <b>${q}</b><button aria-label="Add one" onclick="change('${m.id}',1)">+</button></span>`;}
 function render(){const keep={};MENU.forEach(m=>{const el=document.getElementById('ch-'+m.id);if(el)keep[m.id]=el.value;});
- $('grid').innerHTML=MENU.filter(m=>cat==='All'||m.cat===cat).map(m=>{
- const choice=m.choices[0]||'';
- return `<div class="card"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy"><div class="in">
- <h3>${esc(m.name)}</h3><div class="price">${fmt(m.price)}</div>
- ${m.choices.length?`<select id="ch-${m.id}" onchange="render()">${m.choices.map(c=>`<option ${keep[m.id]===c?'selected':''}>${c}</option>`).join('')}</select>`:''}
- <div class="qty"><button class="minus" aria-label="Remove one" onclick="change('${m.id}',-1)">−</button>
- <b>${qtyOf(m.id,keep[m.id]||choice)}</b>
- <button aria-label="Add one" onclick="change('${m.id}',1)">+</button></div></div></div>`;}).join('');
+ document.querySelectorAll('#menuTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===cat));
+ $('popular').innerHTML=POPULAR.map(id=>MENU.find(m=>m.id===id)).filter(Boolean).map(m=>
+  `<div class="pcard"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy"><div class="in">
+   <h4>${esc(m.name)}</h4><div class="addrow"><span class="price">${fmt(m.price)}</span>${addControl(m,'')}</div>
+   </div></div>`).join('');
+ renderQuick(keep);
+ $('menuList').innerHTML=MENU.filter(m=>cat==='All'||m.cat===cat).map(m=>{
+  const choice=keep[m.id]||m.choices[0]||'';
+  return `<div class="mrow"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy">
+   <div class="mid"><h4>${esc(m.name)}</h4><div class="sub">${esc(m.cat)} · Zubic Suit Kitchen</div>
+   <span class="price">${fmt(m.price)}</span>
+   ${m.choices.length?`<select id="ch-${m.id}" onchange="render()">${m.choices.map(c=>`<option ${choice===c?'selected':''}>${c}</option>`).join('')}</select>`:''}
+   </div><div>${addControl(m,choice)}</div></div>`;}).join('');
  updateBar();}
-function change(id,d,forced){const m=MENU.find(x=>x.id===id);const choice=forced!==undefined?forced:(document.getElementById('ch-'+id)?.value||m.choices[0]||'');
- const k=key(id,choice);cart[k]=cart[k]||{id,choice,qty:0};cart[k].qty=Math.max(0,Math.min(99,cart[k].qty+d));
+function renderQuick(keep={}){const items=query
+  ?MENU.filter(m=>(m.name+' '+m.cat).toLowerCase().includes(query))
+  :MENU.filter(m=>['egusi','jollof','fried-rice','plantain-egg','fish-barbecue','pepper-soup-goat'].includes(m.id));
+ $('quickTitle').textContent=query?'Search results':'Quick Order';
+ $('quick').innerHTML=items.length?items.map(m=>{
+  const choice=keep[m.id]||m.choices[0]||'';
+  return `<div class="qcard"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy"><div class="in">
+   <h4>${esc(m.name)}</h4><div class="addrow"><span class="price">${fmt(m.price)}</span>${addControl(m,choice)}</div>
+   </div></div>`;}).join('')
+  :'<p class="muted">No food matches that search. Try soup, rice or breakfast.</p>';}
+function change(id,d,forced){const m=MENU.find(x=>x.id===id);
+ const choice=forced!==undefined?forced:(document.getElementById('ch-'+id)?.value||m.choices[0]||'');
+ const k=key(id,choice);cart[k]=cart[k]||{id,choice,qty:0};
+ cart[k].qty=Math.max(0,Math.min(99,cart[k].qty+d));
  if(!cart[k].qty)delete cart[k];render();}
 function totals(){let sub=0,n=0;for(const c of Object.values(cart)){sub+=MENU.find(m=>m.id===c.id).price*c.qty;n+=c.qty;}
  const fee=type==='delivery'?FEE:0;return{sub,fee,total:sub+fee,n};}
-function updateBar(){const t=totals();$('cartBtn').textContent=`Cart (${t.n}) · ${fmt(t.total)}`;}
-function openCheckout(){if(!Object.keys(cart).length){alert('Add food first with the + button.');return;}
+function updateBar(){const t=totals();
+ for(const id of['cartDot','navCartDot']){$(id).textContent=t.n;$(id).classList.toggle('hidden',!t.n);}
+ const bar=$('basketBar');const inFlow=['checkout','pay','chat'].some(v=>!$('view-'+v).classList.contains('hidden'));
+ bar.classList.toggle('hidden',!t.n||inFlow||!$('view-welcome').classList.contains('hidden'));
+ bar.innerHTML=`<span>🛒 View Basket · ${t.n} item${t.n===1?'':'s'}</span><span>${fmt(t.sub)}</span>`;}
+function openCheckout(){if(!Object.keys(cart).length){alert('Add food first with the + Add button.');return;}
  $('cartLines').innerHTML=Object.values(cart).map(c=>{const m=MENU.find(x=>x.id===c.id);
   return `<div class="row"><span>${c.qty} × ${esc(m.name)}${c.choice?' ('+esc(c.choice)+')':''}</span>
-  <span><button onclick="change('${c.id}',-1,'${esc(c.choice)}');openCheckout()">−</button> <button onclick="change('${c.id}',1,'${esc(c.choice)}');openCheckout()">+</button> ${fmt(m.price*c.qty)}</span></div>`;}).join('');
+  <span><button onclick="change('${c.id}',-1,'${esc(c.choice)}');openCheckout()">−</button>
+  <button onclick="change('${c.id}',1,'${esc(c.choice)}');openCheckout()">+</button> ${fmt(m.price*c.qty)}</span></div>`;}).join('');
  const t=totals();
  $('cartTotals').innerHTML=`<div class="row"><span>Food total</span><b>${fmt(t.sub)}</b></div>
  <div class="row"><span>Delivery fee</span><b>${t.fee?fmt(t.fee):'Free (room/table)'}</b></div>
@@ -136,7 +361,8 @@ function openCheckout(){if(!Object.keys(cart).length){alert('Add food first with
 document.querySelectorAll('#typeSeg button').forEach(b=>b.onclick=()=>{
  type=b.dataset.t;document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.toggle('on',x===b));
  $('placeLabel').firstChild.textContent=type==='delivery'?'Delivery address':type==='room'?'Room number':'Table number';
- $('fPlace').placeholder=type==='delivery'?'Street, area, landmark':'';openCheckout();});
+ $('fPlace').placeholder=type==='delivery'?'Street, area, landmark':'';
+ if(Object.keys(cart).length)openCheckout();});
 document.querySelector('#typeSeg button').classList.add('on');
 async function submitOrder(){$('coErr').textContent='';
  try{const d=await api('/api/orders',{method:'POST',body:JSON.stringify({
@@ -144,7 +370,7 @@ async function submitOrder(){$('coErr').textContent='';
    items:Object.values(cart)})});
   currentOrder=d.order;localStorage.setItem('myPhone',d.order.phone);cart={};render();renderPay();show('pay');
  }catch(e){$('coErr').textContent=e.message;}}
-function orderHtml(o,receipt){
+function orderHtml(o){
  const lines=o.items.map(i=>`<div class="row"><span>${i.qty} × ${esc(i.name)}${i.choice?' ('+esc(i.choice)+')':''}</span><b>${fmt(i.price*i.qty)}</b></div>`).join('');
  return `${lines}<div class="row"><span>Delivery fee</span><b>${o.deliveryFee?fmt(o.deliveryFee):'Free'}</b></div>
  <div class="row"><span>Total</span><b>${fmt(o.total)}</b></div>
@@ -154,12 +380,12 @@ function orderHtml(o,receipt){
  <p class="ok">Your food will reach you in about ${o.etaMinutes} minutes.</p>`:''}`;}
 function renderPay(){const o=currentOrder;
  $('payBox').innerHTML=`<h2>Pay by transfer</h2>${orderHtml(o)}
- ${o.status==='awaiting_payment'?`<div class="sheet" style="background:#f0fdf4">
+ ${o.status==='awaiting_payment'?`<div class="sheet" style="background:#f2fbf6;margin:12px 0">
   <p>Transfer <b>${fmt(o.total)}</b> to:</p>
   <p><b>Muoneke Ngozika Blessing</b><br>First Bank<br><b style="font-size:22px">3112935981</b></p>
   <button class="btn grey" onclick="navigator.clipboard&&navigator.clipboard.writeText('3112935981');this.textContent='Account number copied'">Copy account number</button>
   <p class="muted">Use your phone number ${esc(o.phone)} as the transfer description.</p></div>
-  <button class="btn gold" onclick="iHavePaid()">I have paid</button>`
+  <button class="btn orange" onclick="iHavePaid()">I have paid</button>`
  :o.status==='payment_to_check'?`<p class="ok">Thank you. The kitchen is checking your payment. Open My Order with your phone number to see your receipt.</p>
   <button class="btn" onclick="show('my');loadMy()">See my order</button>`
  :`<button class="btn" onclick="show('my');loadMy()">See my order</button>`}`;}
@@ -169,9 +395,9 @@ async function iHavePaid(){try{const d=await api(`/api/orders/${currentOrder.id}
 async function loadMy(){const phone=$('myPhone').value||localStorage.getItem('myPhone')||'';
  $('myPhone').value=phone;$('myErr').textContent='';
  try{const d=await api('/api/my-orders?phone='+encodeURIComponent(phone));
-  localStorage.setItem('myPhone',phone);
-  $('myList').innerHTML=d.orders.length?d.orders.map(o=>`<div class="order">${orderHtml(o,true)}
-   ${o.status==='awaiting_payment'?`<button class="btn gold" onclick="currentOrder=${JSON.stringify(o).replace(/"/g,'&quot;')};renderPay();show('pay')">Pay now</button>`:''}
+  localStorage.setItem('myPhone',phone);myOrders=d.orders;
+  $('myList').innerHTML=d.orders.length?d.orders.map((o,i)=>`<div class="order">${orderHtml(o)}
+   ${o.status==='awaiting_payment'?`<button class="btn orange" onclick="currentOrder=myOrders[${i}];renderPay();show('pay')">Pay now</button>`:''}
    </div>`).join(''):'<p class="muted">No order found for that phone number yet.</p>';
  }catch(e){$('myErr').textContent=e.message;}}
 function openStaff(){show('staff');
@@ -191,7 +417,7 @@ async function loadStaff(){try{const d=await api('/api/staff/orders',{headers:{A
    <label>Food will reach customer in
    <select id="min-${o.id}">${d.minutes.map(m=>`<option value="${m}">${m} minutes</option>`).join('')}</select></label>
    <button class="btn" onclick="staffConfirm('${o.id}')">Confirm payment</button>`:''}
-  ${o.status==='payment_confirmed'?`<button class="btn gold" onclick="staffStatus('${o.id}','cooking')">Start cooking</button>`:''}
+  ${o.status==='payment_confirmed'?`<button class="btn orange" onclick="staffStatus('${o.id}','cooking')">Start cooking</button>`:''}
   ${o.status==='cooking'?`<button class="btn" onclick="staffStatus('${o.id}','delivered')">Mark delivered</button>`:''}
   </div>`).join(''):'<p class="muted">No orders yet.</p>';
  }catch(e){if(/Login/.test(e.message))staffLogout();else alert(e.message);}}
@@ -199,6 +425,62 @@ async function staffConfirm(id){await api(`/api/staff/orders/${id}/confirm`,{met
  headers:{Authorization:'Bearer '+staffToken},body:JSON.stringify({minutes:+$('min-'+id).value})});loadStaff();}
 async function staffStatus(id,status){await api(`/api/staff/orders/${id}/status`,{method:'POST',
  headers:{Authorization:'Bearer '+staffToken},body:JSON.stringify({status})});loadStaff();}
+/* Zubic Assistant: free programmed answers from the real menu/prices.
+   No paid smart-AI service. It cannot see bank payments:
+   staff still check the bank alert and press Confirm. */
+let chatStarted=false;
+function openChat(){show('chat');
+ if(!chatStarted){chatStarted=true;
+  botSay('Hello! I am Zubic Assistant. Ask me about our food, prices, delivery, or how to order and pay.\n\nTap a question below or type your own.');}
+ setTimeout(()=>$('chatInput').focus(),60);}
+function botSay(t){const d=document.createElement('div');d.className='msg bot';d.textContent=t;
+ $('chatLog').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}
+function meSay(t){const d=document.createElement('div');d.className='msg me';d.textContent=t;
+ $('chatLog').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}
+function sendChat(){const v=$('chatInput').value.trim();if(!v)return;$('chatInput').value='';askBot(v);}
+function askBot(q){meSay(q);setTimeout(()=>botSay(botAnswer(q)),250);}
+function itemLine(m){return `• ${m.name} — ${fmt(m.price)}${m.choices.length?' ('+m.choices.join(', ')+')':''}`;}
+function botAnswer(raw){const q=' '+raw.toLowerCase()+' ';
+ const has=(...ws)=>ws.some(w=>q.includes(w));
+ // specific food / price match
+ const hits=MENU.filter(m=>{const words=m.name.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>3&&!['soup','rice','with','and','egg','sauce'].includes(w));
+  return words.some(w=>q.includes(w));});
+ if(has('deliver','delivery fee','transport')&&has('how much','fee','cost','charge','price'))
+  return `Outside delivery fee is ${fmt(FEE)}.\nRoom and table orders inside the hotel have no delivery fee.\n\nDelivery number: 09013909479.`;
+ if(has('pay','transfer','bank','paid','confirm'))
+  return 'How payment works:\n1. Add your food and submit your order.\n2. The app shows the transfer account and total.\n3. Transfer the money, then press "I have paid" inside the app.\n4. Kitchen staff check the bank alert and press Confirm with your delivery time.\n5. Your receipt then shows "Payment confirmed".\n\nI cannot see bank payments myself — staff confirmation is what confirms your payment.';
+ if(has('my order','where is','track','receipt','status'))
+  return 'To see your order, tap Orders below and put only the phone number you ordered with. You will see your food, total, payment status and delivery time there.';
+ if(has('how do i order','how to order','order','buy'))
+  return 'Ordering is easy:\n1. Tap + Add on the food you want.\n2. Tap View Basket, then Checkout.\n3. Choose Room, Table or Delivery and put your phone number.\n4. Submit, transfer the total shown, and press "I have paid".\n\nStaff will confirm and your food will be prepared.';
+ if(has('install','home screen','download'))
+  return 'To install: open this app in Chrome, tap the three dots at the top right, tap "Install and create shortcut", then Install / Add. The Zubic Suite Delivery logo will show on your home screen.';
+ if(has('phone','call','contact','number'))
+  return 'You can call us:\nPhone: 09124139804\nDelivery: 09013909479';
+ if(has('open','close','hours','time do you'))
+  return 'For kitchen opening hours, please call 09124139804 and the kitchen will confirm for you.';
+ if(has('cheap','lowest','small money','budget')){
+  const cheap=[...MENU].sort((a,b)=>a.price-b.price).slice(0,5);
+  return 'Our lowest-price items:\n'+cheap.map(itemLine).join('\n')+'\n\nTap + Add on any food to order.';}
+ if(has('drink','beer','wine','coke','fanta','malt','water','soft'))
+  return 'Our drinks:\n'+MENU.filter(m=>m.cat==='Drinks').map(itemLine).join('\n')+'\n\nChoose the type you want in the menu before you add it.';
+ if(hits.length&&has('how much','price','cost','have','get','want','available','menu'))
+  return hits.slice(0,6).map(itemLine).join('\n')+'\n\nTap + Add on it in the menu to order.';
+ for(const c of['Soup','Rice','Breakfast','Meat','Drinks'])
+  if(q.includes(c.toLowerCase()))
+   return `Our ${c} menu:\n`+MENU.filter(m=>m.cat===c).map(itemLine).join('\n')+'\n\nTap + Add on any food to order.';
+ if(has('menu','food','eat','hungry','craving','what do you have','show'))
+  return 'Here is our menu:\n'+['Soup','Rice','Breakfast','Meat','Drinks'].map(c=>
+   c+':\n'+MENU.filter(m=>m.cat===c).map(itemLine).join('\n')).join('\n\n')+
+   '\n\nAsk me any price, or tap + Add on food to order.';
+ if(has('hello','hi ','hey','good morning','good afternoon','good evening'))
+  return 'Hello, welcome to Zubic Suite Delivery! What are you craving today — soup, rice, breakfast, meat or drinks?';
+ if(has('thank','thanks','okay','ok '))
+  return 'You are welcome! Ask me anything about our food, prices or delivery.';
+ if(hits.length)
+  return hits.slice(0,6).map(itemLine).join('\n')+'\n\nTap + Add on it in the menu to order.';
+ return 'I can help with our menu and prices, delivery fee, how to order and pay, and checking your order.\n\nTry asking: "How much is egusi soup?" or "Show me the menu".\nFor anything else, call 09124139804.';}
+
 init().catch(e=>alert(e.message));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 </script></body></html>
