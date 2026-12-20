@@ -4,9 +4,9 @@
 <title>Zubic Suite Delivery — Zubic Suit Kitchen</title>
 <meta name="description" content="Order soup, rice, breakfast, meat and drinks from Zubic Suit Kitchen with Zubic Suite Delivery. Order in the app and pay by transfer.">
 <meta name="theme-color" content="#f45a28">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest?v=6">
+<link rel="icon" href="/assets/favicon.png?v=6">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6">
 <style>
 :root{--orange:#f45a28;--orange-d:#d94a1e;--green:#0a5c44;--green-d:#07402f;--cream:#fff8ee;--ink:#221a14;--muted:#8a7a6d;--line:#f0e2d2}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -138,7 +138,7 @@ h2{margin:6px 0 12px}
 </style></head><body>
 
 <header class="topbar hidden" id="topbar">
- <img src="/assets/logo-bike.png" alt="Zubic Suite Delivery logo">
+ <img src="/assets/logo-bike.png?v=6" alt="Zubic Suite Delivery logo">
  <div class="brand"><b>ZUBIC SUITE</b><span>DELIVERY</span></div>
  <button class="pill" onclick="show('install')">Install</button>
  <button class="pill green" onclick="openStaff()">Staff Login</button>
@@ -147,7 +147,7 @@ h2{margin:6px 0 12px}
 <!-- 1. Welcome / onboarding -->
 <section id="view-welcome">
  <div class="welcome">
-  <img class="logo" src="/assets/logo.png" alt="Zubic Suite Delivery">
+  <img class="logo" src="/assets/logo.png?v=6" alt="Zubic Suite Delivery">
   <img class="herofood" src="/assets/food/jollof.jpg" alt="Jollof Rice and Chicken from Zubic Suit Kitchen">
   <h1>Delicious food from Zubic Suit Kitchen, delivered fast to you.</h1>
   <label for="locInput">Enter Delivery Location</label>
@@ -192,7 +192,7 @@ h2{margin:6px 0 12px}
 
 <!-- 3. Menu -->
 <section id="view-menu" class="hidden">
- <div class="menuhero"><img src="/assets/logo.png" alt="Zubic Suite Delivery logo">
+ <div class="menuhero"><img src="/assets/logo.png?v=6" alt="Zubic Suite Delivery logo">
   <button class="back" aria-label="Back" onclick="show('home')">←</button></div>
  <div class="menuhead">
   <h1>Zubic Suite Delivery</h1>
@@ -482,5 +482,5 @@ function botAnswer(raw){const q=' '+raw.toLowerCase()+' ';
  return 'I can help with our menu and prices, delivery fee, how to order and pay, and checking your order.\n\nTry asking: "How much is egusi soup?" or "Show me the menu".\nFor anything else, call 09124139804.';}
 
 init().catch(e=>alert(e.message));
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js?v=6',{updateViaCache:'none'}).catch(()=>{});
 </script></body></html>
