@@ -92,9 +92,9 @@ const server=http.createServer(async(req,res)=>{
   let file=p==='/'?'/index.html':decodeURIComponent(p);
   const full=path.normalize(path.join(PUB,file));
   if(!full.startsWith(PUB)||!fs.existsSync(full)||fs.statSync(full).isDirectory()){
-    const idx=path.join(PUB,'index.html');res.writeHead(200,{'Content-Type':MIME['.html']});return res.end(fs.readFileSync(idx));}
+    const idx=path.join(PUB,'index.html');res.writeHead(200,{'Content-Type':MIME['.html'],'Cache-Control':'no-store, no-cache, must-revalidate'});return res.end(fs.readFileSync(idx));}
   res.writeHead(200,{'Content-Type':MIME[path.extname(full)]||'application/octet-stream',
-    'Cache-Control':file==='/index.html'||file==='/sw.js'?'no-cache':'public, max-age=604800'});
+    'Cache-Control':['/index.html','/sw.js','/manifest.webmanifest'].includes(file)?'no-store, no-cache, must-revalidate':'public, max-age=604800'});
   fs.createReadStream(full).pipe(res);
  }catch(e){json(res,400,{error:'Something went wrong. Please try again.'});}
 });
