@@ -98,4 +98,4 @@ const server=http.createServer(async(req,res)=>{
   fs.createReadStream(full).pipe(res);
  }catch(e){json(res,400,{error:'Something went wrong. Please try again.'});}
 });
-server.listen(PORT,()=>console.log(`Zubic Suit Kitchen listening on ${PORT}`));
+server.listen(PORT,()=>console.log(`Zubic Suite Delivery listening on ${PORT}`));

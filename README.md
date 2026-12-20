@@ -1,4 +1,4 @@
-# Zubic Suit Kitchen website
+# Zubic Suite Delivery website (Zubic Suit Kitchen)
 
 A normal professional ordering app/website. No app store needed: customers open
 the link in Chrome, install it to their home screen, order, pay by bank
